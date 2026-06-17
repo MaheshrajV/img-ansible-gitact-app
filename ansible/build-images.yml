@@ -16,7 +16,7 @@
         tag: latest
         source: build
         build:
-          path: ./frontend
+          path: ../frontend
 
     - name: Build Backend Image
       community.docker.docker_image:
@@ -24,7 +24,7 @@
         tag: latest
         source: build
         build:
-          path: ./backend
+          path: ../backend
 
     - name: Push Frontend Image
       community.docker.docker_image:
