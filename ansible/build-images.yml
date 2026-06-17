@@ -1,0 +1,41 @@
+---
+- name: Build and Push Docker Images
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    account_id: "{{ lookup('env', 'AWS_ACCOUNT_ID') }}"
+    region: "{{ lookup('env', 'AWS_REGION') }}"
+
+  tasks:
+
+    - name: Build Frontend Image
+      community.docker.docker_image:
+        name: "{{ account_id }}.dkr.ecr.{{ region }}.amazonaws.com/frontend-app"
+        tag: latest
+        source: build
+        build:
+          path: ./frontend
+
+    - name: Build Backend Image
+      community.docker.docker_image:
+        name: "{{ account_id }}.dkr.ecr.{{ region }}.amazonaws.com/backend-app"
+        tag: latest
+        source: build
+        build:
+          path: ./backend
+
+    - name: Push Frontend Image
+      community.docker.docker_image:
+        name: "{{ account_id }}.dkr.ecr.{{ region }}.amazonaws.com/frontend-app"
+        tag: latest
+        source: local
+        push: true
+
+    - name: Push Backend Image
+      community.docker.docker_image:
+        name: "{{ account_id }}.dkr.ecr.{{ region }}.amazonaws.com/backend-app"
+        tag: latest
+        source: local
+        push: true
