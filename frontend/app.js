@@ -1,7 +1,7 @@
 async function loadData(){
 
 const response =
-await fetch("/api/info");
+await fetch("http://a1c32335085c94537b29f6e82077e3f5-491639723.ap-southeast-1.elb.amazonaws.com:5000/api/info");
 
 const data =
 await response.json();
